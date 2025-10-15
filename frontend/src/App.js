@@ -136,7 +136,7 @@ function App() {
     setError("");
     try {
       if (editId) {
-        await api.put(`/products/${editId}`, {
+        await api.put(`/products/${form}`, {
           ...form,
           id: Number(form.id),
           price: Number(form.price),
@@ -199,7 +199,7 @@ function App() {
       <header className="topbar">
         <div className="brand">
           <span className="brand-badge">📦</span>
-          <h1>Telusko Trac</h1>
+          <h1>Product Tracker</h1>
         </div>
         <div className="top-actions">
           <button className="btn btn-light" onClick={fetchProducts} disabled={loading}>

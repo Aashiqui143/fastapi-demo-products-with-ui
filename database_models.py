@@ -4,8 +4,11 @@ from sqlalchemy import Column, Integer, String, Float
 Base = declarative_base()
 
 class Product(Base):
-    id = Column(Integer, primary_key=True)
-    name =  Column(String)
-    description = Column(String)
-    price = Column(Integer)
+
+    __tablename__ = "product"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name =  Column(String(50))
+    description = Column(String(100))
+    price = Column(Float)
     quantity = Column(Integer)

@@ -1,27 +1,28 @@
 from sqlalchemy.orm import sessionmaker
 #import sqlalchemy as sql 
 from sqlalchemy import Column,create_engine,MetaData,Integer,String,Table,text
+from urllib.parse import quote
 
+username = 'root'
+password = quote('Aashiqui@143#Sql')
+host = "127.0.0.1"
+port = '3306'
+database_name = 'sample'
 
-# username = 'root'
-# password = 'Aashiqui@143#Sql'
-# host = 'localhost'
-# database_name = 'Product_Inventory'
-
-# Create the connection string
-#connection_string = f"mysql+pymysql://{username}:{password}@{host}/{database_name}"
-connection_string = r"sqlite:///_database.db"
+# # Create the connection string
+connection_string = f"mysql+pymysql://{username}:{password}@{host}:{port}/{database_name}"
+#connection_string = r"sqlite:///_database.db"
 engine = create_engine(connection_string)
-#session = sessionmaker(autocommit = False, autoflush = False, bind = engine)
-metadata = MetaData()
-users_table = Table(
-    "users",
-    metadata,
-    Column("id", Integer, primary_key=True),
-    Column("name", String),
-    Column("email", String),
-)
-metadata.create_all(engine)
+session = sessionmaker(autocommit = False, autoflush = False, bind = engine)
+# metadata = MetaData()
+# users_table = Table(
+#     "users",
+#     metadata,
+#     Column("id", Integer, primary_key=True),
+#     Column("name", String),
+#     Column("email", String),
+# )
+# metadata.create_all(engine)
 
 # # Insert data
 # with engine.connect() as connection:
